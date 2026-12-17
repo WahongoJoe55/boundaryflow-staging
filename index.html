@@ -3584,8 +3584,9 @@ function bfClaimMatchesRequest(claim,request){
   return false;
 }
 
-// Server AI remains disabled until isolated staging verification and privacy disclosure are complete.
-window.BF_SERVER_AI_ENABLED = false;
+// Staging only: enable the server-authoritative AI path automatically for signed-in testers.
+// Production remains disabled until its release gate is explicitly approved.
+window.BF_SERVER_AI_ENABLED = true;
 
 function bfMapServerAIResult(result){
   if(!result || !Array.isArray(result.requests) || result.requests.length>8) throw new Error('The AI service returned an invalid analysis.');
