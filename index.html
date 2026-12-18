@@ -2974,7 +2974,13 @@ function reanalyzeWithClarification(n){
   const noFormNewClarification=/\b(?:no|not)\b[\s\S]*\bcontact form\b/i.test(answer) &&
     /\b(?:add|create|new)\b[\s\S]*\b(?:form|functionality|one)\b/i.test(answer) &&
     /\b(?:submit|submission|enquir(?:y|ies)|inquir(?:y|ies))\b/i.test(answer);
-  const factualContextCanResolve=plan.mode==='context'&&(formExistsClarification||noFormNewClarification);
+  // Factual project-history context can resolve a usage condition without amending the agreement.
+  const revisionAllowance=/\b(?:one|1)\s+(?:consolidated\s+)?revision\s+round\b/i.test(document.getElementById('a').value);
+  const revisionRoundUsed=/\b(?:first|included|consolidated|one)\s+revision\s+round\b[\s\S]{0,100}\b(?:already\s+been\s+|has\s+been\s+|was\s+|is\s+)?(?:completed|finished|used|delivered)\b/i.test(answer)
+    || /\b(?:completed|finished|used|delivered)\b[\s\S]{0,80}\b(?:first|included|consolidated|one)\s+revision\s+round\b/i.test(answer);
+  const revisionNotUsed=/\b(?:not|never|hasn['’]t|has\s+not)\b[\s\S]{0,50}\b(?:completed|finished|used|delivered)\b/i.test(answer);
+  const revisionHistoryCanResolve=plan.mode==='context' && /\b(?:revision|revision round)\b/i.test(z.q) && revisionAllowance && revisionRoundUsed && !revisionNotUsed;
+  const factualContextCanResolve=plan.mode==='context'&&(formExistsClarification||noFormNewClarification||revisionHistoryCanResolve);
   if(!authoritative && !['underlying','agreement'].includes(plan.mode) && !factualContextCanResolve){
     const baseEvidence=String(old.evidence||'').replace(/ Additional information was supplied as [^\.]+; it has not been treated as an approved change to the agreement\.?/g,'');
     const contradictory=/\b(?:contradicts?|conflicts? with|different from|instead of|not what|never agreed|did not agree)\b/i.test(answer);
@@ -3138,6 +3144,23 @@ function reanalyzeWithClarification(n){
         response:'Thanks for the clarification. I understand that there is no existing Contact form and you want a new form added. That introduces new functionality beyond the agreed scope, so we should confirm separate approval and any fee/timeline adjustment before implementation.',
         claims:old.claims||[],request:z.q,
         clarification:{answer:answer,question:plan.question,whatChanged:'The clarification confirmed that no Contact form exists and a new form/functionality is being requested. BoundaryFlow resolved the new-functionality branch against the unchanged agreement.'}
+      };
+    } else if(revisionHistoryCanResolve){
+      const agreement=document.getElementById('a').value.trim();
+      const revisionQuote=(agreement.match(/\b(?:one|1)\s+(?:consolidated\s+)?revision\s+round\b/i)||[])[0]||'one revision round';
+      const clientMessage=document.getElementById('r').value.trim();
+      const requestQuote=(clientMessage.match(/[^.!?]*\b(?:another|an additional|one more|an extra)\s+(?:consolidated\s+)?revision\s+round\b[^.!?]*/i)||[])[0]?.trim()||z.q;
+      z.c={
+        type:'Revision allowance exhausted (based on supplied project history)',
+        status:'Likely additional',
+        confidence:'Medium',
+        risk:'High',
+        evidence:'Agreement: “'+revisionQuote+'”. Client message: “'+requestQuote+'”. Additional project-history information (unverified): “'+answer.replace(/[<>]/g,'').slice(0,700)+'”. This clarification is not an amendment or proof of approval.',
+        action:'The supplied project history indicates that the included revision round has already been completed. Verify this against the delivered revision record, then obtain written agreement on the additional round before undertaking it. Do not assume or quote a fee that has not been agreed.',
+        boundary:'The agreement includes one consolidated revision round. The supplied project-history statement says that round has already been completed and delivered. If that account is accurate, another round exceeds the included allowance. The statement is retained as unverified project context, not as an amendment or independently authenticated record.',
+        response:'The agreement includes one consolidated revision round. The project history indicates that this round has already been completed and delivered. I’ll verify that against the revision record; if confirmed, we can agree the additional round in writing before I proceed.',
+        claims:old.claims||[],request:z.q,
+        clarification:{answer:answer,question:plan.question,mode:'project_history',source:'unverified',whatChanged:'The supplied project-history information was used to resolve the revision-usage condition without changing the original agreement. The result remains conditional on the accuracy of that history and should be checked against the actual revision record.'}
       };
     } else {
       // General operational context is not agreement text. Preserve the prior
