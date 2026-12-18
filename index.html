@@ -4370,9 +4370,12 @@ function buildFullResponse(rows){
         : 'This request has conditional paths. The scope decision for each path is shown above; please confirm which path applies before implementation.';
       if(!conditionalLines.has(line)){ lines.push(line); conditionalLines.add(line); }
     } else {
+      const isRevisionRound=/\brevision\b/i.test(String(x.q||''));
       const plan=clarificationPlan(x.c,x.q);
-      const question=plan&&plan.question?plan.question:'Please confirm whether the included revision round has already been used before this further round proceeds.';
-      const line='The following request remains conditional: '+String(x.q||'the requested work')+'. '+question;
+      const question=plan&&plan.question?plan.question:'Please confirm the condition that determines whether this request is included.';
+      const line=isRevisionRound
+        ? 'The agreement includes one consolidated revision round. I’ll check our project revision history to confirm whether that allowance has already been used. If it has, we’ll need to agree the additional round in writing before proceeding.'
+        : 'The following request remains conditional: '+String(x.q||'the requested work')+'. '+question;
       if(!conditionalLines.has(line)){lines.push(line);conditionalLines.add(line);}
     }
   });
