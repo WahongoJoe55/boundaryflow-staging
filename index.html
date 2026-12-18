@@ -5041,7 +5041,7 @@ async function bfCloudDeleteQueuedRow(client,userId,id){
   window.bfInvokeScopeAI=async function(payload){
     const c=requireClient();requireUser();
     const {data,error}=await c.functions.invoke('analyze-scope',{body:payload});
-    if(error)throw new Error(error.message||'The secure AI analysis request failed.');
+    if(error){let detail='';try{const response=error.context;if(response&&typeof response.json==='function'){const body=await response.clone().json();if(body&&typeof body.error==='string'){detail=body.error;}if(body&&body.diagnostics&&typeof body.diagnostics==='object'){const d=body.diagnostics;detail+=' [stage='+String(d.stage||'unknown')+', code='+String(d.error_code||'unknown')+(d.transport_cause?', transport='+String(d.transport_cause):'')+']';}}}catch(e){}throw new Error((error.message||'The secure AI analysis request failed.')+(detail?' — '+detail:''));}
     if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('The AI service returned an empty response.');
     if(data.error)throw new Error(String(data.error));
     return data;
