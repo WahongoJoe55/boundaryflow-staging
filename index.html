@@ -86,6 +86,15 @@ body.dark .toast{border:1px solid #46536a}body.dark .clarify-box textarea{backgr
 /* v1.2.39/v1.2.40: action-vs-entity scope precedence */
 
 .bf-app-brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bf-app-mark{width:32px;height:32px;flex:0 0 32px}.bf-app-wordmark{font-size:21px;font-weight:850;letter-spacing:-.85px;color:#152747}.bf-app-wordmark span{color:#247bd1}body.dark .bf-app-wordmark{color:#e7edf7}
+/* Trial and subscription status */
+.bf-trial-status,.bf-trial-preview{display:grid;gap:5px;margin:12px 0;padding:12px 14px;border:1px solid #d7e3f2;border-radius:11px;background:#f4f8fd;color:#24456f;font-size:12px;line-height:1.5}
+.bf-trial-status strong,.bf-trial-preview strong{font-size:13px;color:#173c6d}
+.bf-trial-status small,.bf-trial-preview small{color:#687a91;font-size:11px}
+.bf-trial-status.is-expired{background:#fff6ed;border-color:#f0d6bb;color:#80400c}
+.bf-trial-status.is-paid{background:#eef8f0;border-color:#cce5d1;color:#205b30}
+body.dark .bf-trial-status,body.dark .bf-trial-preview{background:#202c3d;border-color:#40516b;color:#dce7f5}
+body.dark .bf-trial-status strong,body.dark .bf-trial-preview strong{color:#e7edf7}
+body.dark .bf-trial-status small,body.dark .bf-trial-preview small{color:#aebbd0}
 /* Authentication gate + polished branded entry screen. */
 body:not(.bf-authenticated){background:#e9edf2;min-height:100vh}
 body:not(.bf-authenticated) #jsStatus{display:none!important}
@@ -264,7 +273,7 @@ body.dark .bf-password-toggle:hover{background:#303b4d;color:#fff}
     <div id="bfTurnstileWrap" style="margin-top:12px;display:flex;justify-content:flex-start;min-height:0">
       <div id="bfTurnstileWidget" aria-label="Cloudflare security verification"></div>
     </div>
-    <div id="bfAuthArea" style="margin-top:12px;display:grid;gap:9px">
+    <div id="bfAuthArea" style="margin-top:12px;display:grid;gap:9px"><div class="bf-trial-preview"><strong>30-day free trial planned for new customers</strong><span>Full feature access during the trial. No payment is required to start. Your saved projects and history remain accessible after the trial; new AI analyses require an active plan.</span><small>Registration remains paused while the final Terms of Service and Privacy Notice are reviewed.</small></div>
       <div id="bfSignedOutControls"><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
         <label style="font-size:12px;font-weight:700">Email address<input id="bfAuthEmail" type="email" autocomplete="email" placeholder="you@example.com" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #ccd5e1;border-radius:8px"></label>
         <label style="font-size:12px;font-weight:700">Password<input id="bfAuthPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Enter your password" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #ccd5e1;border-radius:8px"></label>
@@ -283,7 +292,7 @@ body.dark .bf-password-toggle:hover{background:#303b4d;color:#fff}
         <label style="display:block;font-size:12px;font-weight:700;margin-top:10px">Confirm new password<input id="bfConfirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Re-enter new password" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ccd5e1;border-radius:8px"></label>
         <button class="btn accent" id="bfUpdatePasswordBtn" type="button" style="margin-top:12px;width:100%">Save new password</button>
       </div>
-      <div id="bfSignedInControls" style="display:none"><div id="bfSignedInAs" class="note"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn accent" id="bfSyncBtn" type="button">Sync now</button><button class="btn secondary" id="bfSignOutBtn" type="button">Sign out</button></div><details id="bfDangerZone" style="margin-top:12px;border:1px solid #d99a9a;border-radius:10px;padding:10px 12px"><summary style="cursor:pointer;font-weight:700;color:#a33">Clear local workspace</summary><div style="margin-top:10px"><p class="note" style="margin:0 0 10px">This permanently removes this account’s local History, autosaves, drafts, project/agreement links, project evidence ledgers and current workspace fields from this browser. It does not delete cloud records or sign you out. Unsynced work will be lost. Continue only if you intend to erase this browser’s local workspace.</p><button class="btn secondary" id="bfClearLocalBtn" type="button">Clear local workspace…</button></div></details></div>
+      <div id="bfSignedInControls" style="display:none"><div id="bfSignedInAs" class="note"></div><div id="bfTrialStatus" class="bf-trial-status" role="status" aria-live="polite"><strong>Checking your plan…</strong><span>Your subscription and trial details are verified securely.</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn accent" id="bfSyncBtn" type="button">Sync now</button><button class="btn secondary" id="bfSignOutBtn" type="button">Sign out</button></div><details id="bfDangerZone" style="margin-top:12px;border:1px solid #d99a9a;border-radius:10px;padding:10px 12px"><summary style="cursor:pointer;font-weight:700;color:#a33">Clear local workspace</summary><div style="margin-top:10px"><p class="note" style="margin:0 0 10px">This permanently removes this account’s local History, autosaves, drafts, project/agreement links, project evidence ledgers and current workspace fields from this browser. It does not delete cloud records or sign you out. Unsynced work will be lost. Continue only if you intend to erase this browser’s local workspace.</p><button class="btn secondary" id="bfClearLocalBtn" type="button">Clear local workspace…</button></div></details></div>
       <div id="bfCloudMessage" class="note" role="status" aria-live="polite"></div>
     </div>
   </section>
@@ -5060,7 +5069,7 @@ async function bfCloudDeleteQueuedRow(client,userId,id){
       if(signed){try{const draft=JSON.parse(localStorage.getItem(bfScopedKey('boundaryflow_autosave_v1'))||'null');if(draft&&draft.scope&&draft.request){$('projectName').value=draft.name||'';$('a').value=draft.scope;$('r').value=draft.request;const rs2=$('responseStyle');if(rs2)rs2.value=draft.tone||'professional';const ts2=$('taskStatus');if(ts2)ts2.value=draft.taskStatus||'in_progress';}}catch(e){}}
       renderHistory();if(typeof bfLedgerRender==='function')bfLedgerRender();
     }
-    if(signed){status('Signed in','completed');message('Signed in. Syncing your private workspace…')}
+    if(signed){status('Signed in','completed');message('Signed in. Syncing your private workspace…');setTimeout(()=>bfLoadEntitlementStatus(),0)}
     else{status(cloud.client?'Connected · signed out':'Not connected',cloud.client?'progress':'pending');if(cloud.client)message('Connection ready. Sign in to open your workspace.');}
   }
   function initClient(url,key){
@@ -5188,6 +5197,41 @@ async function bfCloudDeleteQueuedRow(client,userId,id){
   }
   function parseDeleteQueue(){try{return JSON.parse(localStorage.getItem(scopedDeleteQueueKey())||'[]').filter(x=>typeof x==='string')}catch(e){return []}}
   function cloudItem(row,projectNames){const d=row.result_json&&typeof row.result_json==='object'?row.result_json:{};const localId=d.localId||('cloud-'+row.id);return {id:localId,cloudAnalysisId:row.id,cloudProjectId:row.project_id,cloudAgreementId:row.agreement_id||null,cloudSyncedAt:row.created_at||new Date().toISOString(),name:d.name||projectNames[row.project_id]||'Untitled analysis',date:d.date||new Date(row.created_at).toLocaleString(),updatedAt:d.updatedAt||row.created_at,count:d.count||0,tone:d.tone||'professional',taskStatus:d.taskStatus||'in_progress',metrics:d.metrics||{},scope:d.scope||'',request:d.request||row.client_message||'',rows:Array.isArray(d.rows)?d.rows:[],autoSaved:!!d.autoSaved,manualSaved:!!d.manualSaved,engineVersion:d.engineVersion||'1.2.78',generatedResponse:row.generated_response||d.generatedResponse||null};}
+  async function bfLoadEntitlementStatus(){
+    const panel=$('bfTrialStatus');
+    if(!panel||!cloud.client||!cloud.user)return;
+    panel.className='bf-trial-status';
+    panel.innerHTML='<strong>Checking your plan…</strong><span>Verifying access with BoundaryFlow.</span>';
+    try{
+      const {data,error}=await cloud.client.functions.invoke('get-entitlement',{body:{}});
+      if(error)throw error;
+      if(!data||data.authenticated!==true)throw new Error('entitlement_response_invalid');
+      const end=data.subscription&&data.subscription.current_period_end?new Date(data.subscription.current_period_end):null;
+      if(data.entitlement_status==='trialing'&&data.trial){
+        const days=Number(data.trial.days_remaining)||0;
+        const endText=end&&!Number.isNaN(end.getTime())?end.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'date unavailable';
+        const limit=Number(data.plan&&data.plan.entitlements&&data.plan.entitlements.analysis_limit_monthly);
+        const limitText=Number.isFinite(limit)&&limit>0?limit+' AI analyses per monthly period':'usage allowance applies';
+        const reminder=days<=3?'Your trial is nearly over.':days<=7?'Your trial ends soon.':'';
+        panel.className='bf-trial-status';
+        panel.innerHTML='<strong>30-day free trial · '+days+' day'+(days===1?'':'s')+' remaining</strong><span>Full feature access · '+esc(limitText)+'. Trial ends '+esc(endText)+'.</span>'+(reminder?'<small>'+esc(reminder)+' Saved work remains available after expiry; new AI analyses will pause until a plan is active.</small>':'<small>No payment is required during the trial.</small>');
+      }else if(data.entitlement_status==='trial_expired'){
+        const endText=end&&!Number.isNaN(end.getTime())?end.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'the scheduled end date';
+        panel.className='bf-trial-status is-expired';
+        panel.innerHTML='<strong>Your free trial has ended</strong><span>Your saved projects, history and previous analyses remain accessible. New AI analyses are paused until a paid plan is activated.</span><small>Trial ended '+esc(endText)+'. Payment activation will appear here once the billing provider is ready.</small>';
+      }else if(data.entitlement_status==='active'){
+        panel.className='bf-trial-status is-paid';
+        panel.innerHTML='<strong>Subscription active</strong><span>'+(data.plan&&data.plan.name?esc(data.plan.name):'Your paid plan')+' · access is verified by BoundaryFlow.</span>'+(end?'<small>Current period ends '+esc(end.toLocaleDateString())+'.</small>':'');
+      }else{
+        panel.className='bf-trial-status is-expired';
+        panel.innerHTML='<strong>No active plan</strong><span>Your saved workspace remains accessible. New AI analyses require an active trial or subscription.</span>';
+      }
+    }catch(error){
+      panel.className='bf-trial-status';
+      panel.innerHTML='<strong>Plan status temporarily unavailable</strong><span>Your account and saved workspace are unchanged. Retry by signing in again or using Sync now.</span>';
+      console.warn('[BoundaryFlow entitlement] Status lookup failed:',error&&error.message?error.message:error);
+    }
+  }
   async function bfCloudSyncAll(){
     if(cloud.syncing){status('Sync already running','progress');message('A sync is already in progress. Please wait for its result.');return;}
     const client=requireClient(),user=requireUser();
@@ -5207,6 +5251,7 @@ async function bfCloudDeleteQueuedRow(client,userId,id){
       let uploadFailures=0;
       for(const item of bfHistory()){if(!item.cloudAnalysisId&&item.scope&&item.request){try{await saveItem(item)}catch(e){uploadFailures++;cloud.lastError=e.message;console.warn('[BoundaryFlow cloud] Local item remains pending:',e)}}}
       renderHistory();
+      await bfLoadEntitlementStatus();
       if(uploadFailures){status('Synced with pending items','pending');message('Cloud history was loaded, but '+uploadFailures+' local item(s) could not be uploaded. Your local History remains available; check the browser connection and try Sync now again.');}
       else{status('Synced successfully','completed');message('✓ Sync complete. Cloud history loaded and eligible local analyses uploaded. Projects checked: '+(projectsRes.data||[]).length+'. Cloud analyses loaded: '+remote.length+'.');}
     }catch(e){status('Sync failed','pending');message('Sync failed: '+(e&&e.message?e.message:String(e))+'. Your existing local History has not been intentionally cleared. You can try again after checking your connection.');throw e;}
