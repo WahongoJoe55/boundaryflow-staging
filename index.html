@@ -1,4 +1,4 @@
-  function bfCloseFirstVisitIntro(markSeen){const panel=$('bfFirstVisitIntro');if(!panel)return;if(markSeen&&window.__bfUserId){try{localStorage.setItem(bfScopedKey('boundaryflow_workspace_intro_v1'),'seen')}catch(e){}}panel.classList.remove('open');panel.setAttribute('aria-hidden','true');}
+async fu  function bfCloseFirstVisitIntro(markSeen){const panel=$('bfFirstVisitIntro');if(!panel)return;if(markSeen&&window.__bfUserId){try{localStorage.setItem(bfScopedKey('boundaryflow_workspace_intro_v1'),'seen')}catch(e){}}panel.classList.remove('open');panel.setAttribute('aria-hidden','true');}
   function bfMaybeShowFirstVisitIntro(){if(!window.__bfUserId)return false;const panel=$('bfFirstVisitIntro');if(!panel)return false;try{if(localStorage.getItem(bfScopedKey('boundaryflow_workspace_intro_v1'))==='seen')return false;}catch(e){return false;}panel.classList.add('open');panel.setAttribute('aria-hidden','false');const button=$('bfFirstVisitDismiss');if(button)button.focus();return true;}
   function bfWireFirstVisitIntro(){const panel=$('bfFirstVisitIntro'),dismiss=$('bfFirstVisitDismiss'),guide=$('bfFirstVisitGuide');if(!panel||panel.__bfBound)return;panel.__bfBound=true;if(dismiss)dismiss.addEventListener('click',()=>bfCloseFirstVisitIntro(true));if(guide)guide.addEventListener('click',()=>{bfCloseFirstVisitIntro(true);const full=$('userGuide');if(full){full.classList.add('open');full.setAttribute('aria-hidden','false');}});panel.addEventListener('click',e=>{if(e.target===panel)bfCloseFirstVisitIntro(true);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))bfCloseFirstVisitIntro(true);});}
   if(new URLSearchParams(location.search).get('bf_regression')==='1')window.__BF_FIRST_VISIT_TEST__={wire:bfWireFirstVisitIntro,show:bfMaybeShowFirstVisitIntro,close:bfCloseFirstVisitIntro};
@@ -5195,7 +5195,8 @@ function saveDraftFields(){try{localStorage.setItem(bfScopedKey('boundaryflow_dr
 </script>
 <script src="https://unpkg.com/@supabase/supabase-js@2.119.0"></script>
 <script>
-async function bfCloudFindExistingAnalysis(client,userId,localId){
+
+nction bfCloudFindExistingAnalysis(client,userId,localId){
   if(!client||!userId||!localId)return null;
   // A previous insert may have reached Supabase even if the browser lost the
   // response. Resolve the stable local analysis ID before inserting again.
