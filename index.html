@@ -4899,7 +4899,7 @@ function bfLedgerRender(){
  const project=bfLedgerDisplayName(),items=bfLedgerRead();
  const count=document.getElementById('bfLedgerCount');if(count)count.textContent=items.length+' record'+(items.length===1?'':'s');
  if(!project){list.innerHTML='<div class="history-empty">Enter a project name above to view its ledger. Records are kept separately for each project name in this account.</div>';return}
- if(!items.length){list.innerHTML='<div class="history-empty">No records yet. Add the original agreed scope first, then append amendments, approvals, revisions and change events as they occur.</div>';return}
+ if(!items.length){list.innerHTML='<div class="history-empty">No project records yet. Add one only when you want to keep track of an important scope change, approval or client decision.</div>';return}
  const names={baseline:'Original scope / baseline',amendment:'Amendment / revised scope',approval:'Approval record',change_request:'Change request',revision:'Revision event',dependency:'Dependency / prerequisite',client_decision:'Client decision / clarification',evidence:'Other evidence'};
  const statuses={not_specified:'Status not specified',proposed:'Proposed',awaiting_approval:'Awaiting approval',approved:'Approved — user-recorded, not verified',declined:'Declined — user-recorded',in_progress:'In progress',delivered:'Delivered / completed — user-recorded',superseded:'Superseded — user-recorded'};
  const sources={agreement:'Agreement / SOW',amendment:'Amendment / change order',email:'Email / written message',meeting:'Meeting notes / call record',client_claim:'Client assertion — not approval proof',internal_note:'Freelancer internal note',other:'Other / not established'};
