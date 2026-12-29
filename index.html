@@ -4959,10 +4959,10 @@ function bfLedgerExportCsv(){
  if(status&&status.textContent.startsWith('Ledger read/migration stopped safely:'))return false;
  if(!Array.isArray(items)){if(status)status.textContent='Ledger could not be read safely. No export was created.';return false}
  const columns=['type','title','detail','status','sourceType','sourceDate','related','projectName','ledgerName','projectIdentity','recordedAt','recordedBy'];
- const cell=value=>{let text=String(value??'');if(/^[=+@\\-\\t\\r]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
+ const cell=value=>{let text=String(value??'');if(/^[=+\-@\t\r]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
  const rows=[columns.join(','),...items.map(item=>columns.map(key=>cell(item&&item[key])).join(','))];
  try{
-  const csv='\\uFEFF'+rows.join('\\r\\n');
+  const csv='\uFEFF'+rows.join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
   return bfLedgerExportDownload(blob,'boundaryflow-ledger-'+bfHash(project)+'.csv',status);
  }catch(e){if(status)status.textContent='CSV export failed: '+(e.message||'unable to prepare file');return false}
