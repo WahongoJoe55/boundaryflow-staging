@@ -114,7 +114,7 @@ await page.waitForTimeout(30);
 await page.reload({ waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(700);
 await page.evaluate(() => { document.body.classList.remove('bf-auth-checking'); document.body.classList.add('bf-authenticated'); window.__bfUserId = 'ledger-browser-test-user'; });
-await page.locator('#projectName').fill('Client Alpha');
+assert.equal(await page.locator('#projectName').inputValue(), 'Client Alpha', 'last selected project name is restored after reload');
 await page.locator('.bf-ledger-details summary').click();
 await page.waitForTimeout(30);
 assert.equal(await page.locator('#bfLedgerCount').innerText(), '3 records');
