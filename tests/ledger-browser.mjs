@@ -85,7 +85,7 @@ const csvDownload = await csvDownloadPromise;
 const csvPath = await csvDownload.path();
 const csv = await fs.readFile(csvPath, 'utf8');
 assert.ok(csv.charCodeAt(0) === 0xFEFF, 'CSV includes UTF-8 BOM');
-assert.match(csv, /"type","title","detail"/);
+assert.match(csv.replace(/^\\uFEFF/, ''), /^type,title,detail,status,sourceType,/);
 assert.equal((csv.match(/\r\n/g) || []).length, 2);
 
 // 7. CSV/JSON preserve commas, quotes, newlines and Unicode characters.
