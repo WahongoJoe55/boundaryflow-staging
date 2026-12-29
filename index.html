@@ -4899,7 +4899,7 @@ async function bfCloudDeleteQueuedRow(client,userId,id){
     panel.classList.remove('open');panel.setAttribute('aria-hidden','true');
   }
   function bfMaybeShowFirstVisitIntro(){
-    if(!window.__bfUserId||window.__BF_REGRESSION_MODE)return false;
+    if(!window.__bfUserId)return false;
     const panel=$('bfFirstVisitIntro');if(!panel)return false;
     try{if(localStorage.getItem(bfScopedKey('boundaryflow_workspace_intro_v1'))==='seen')return false;}catch(e){return false;}
     panel.classList.add('open');panel.setAttribute('aria-hidden','false');
