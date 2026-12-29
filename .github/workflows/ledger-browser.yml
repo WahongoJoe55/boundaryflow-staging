@@ -2,7 +2,7 @@ name: Isolated ledger browser checks
 
 on:
   push:
-    branches: [fix/cloud-availability-clarification]
+    branches: [main, fix/cloud-availability-clarification]
   pull_request:
     branches: [main]
   workflow_dispatch:
