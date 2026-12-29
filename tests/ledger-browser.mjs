@@ -22,7 +22,7 @@ await page.route('https://unpkg.com/@supabase/supabase-js@2.119.0**', route =>
 await page.route('https://*.supabase.co/**', route => route.abort());
 await page.goto('http://127.0.0.1:4173/?bf_regression=1', { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(700);
-await page.evaluate(() => { window.__bfUserId = 'ledger-browser-test-user'; });
+await page.evaluate(() => { document.body.classList.remove('bf-auth-checking'); document.body.classList.add('bf-authenticated'); window.__bfUserId = 'ledger-browser-test-user'; });
 const project = page.locator('#projectName');
 const details = page.locator('.bf-ledger-details');
 await project.fill('Client Alpha');
@@ -113,7 +113,7 @@ await project.fill('Client Alpha');
 await page.waitForTimeout(30);
 await page.reload({ waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(700);
-await page.evaluate(() => { window.__bfUserId = 'ledger-browser-test-user'; });
+await page.evaluate(() => { document.body.classList.remove('bf-auth-checking'); document.body.classList.add('bf-authenticated'); window.__bfUserId = 'ledger-browser-test-user'; });
 await page.locator('#projectName').fill('Client Alpha');
 await page.locator('.bf-ledger-details summary').click();
 await page.waitForTimeout(30);
