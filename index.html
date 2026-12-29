@@ -47,8 +47,8 @@
       // namespaces available in the isolated test sandbox so migration and
       // current-ledger tests exercise the real Storage API rather than a
       // silently discarded write.
-      Storage.prototype.setItem=function(key,value){var k=String(key);if(k.indexOf('boundaryflow_project_ledger_v1_')===0||k.indexOf('boundaryflow_project_ledger_v2_')===0||k.indexOf('boundaryflow_project_ledger_identity_v1__')===0||k.indexOf('boundaryflow_project_ledger_alias_v1__')===0||k.indexOf('boundaryflow_last_ledger_project_v1__')===0)return bfOriginalSetItem.call(this,key,value);};
-      Storage.prototype.removeItem=function(key){var k=String(key);if(k.indexOf('boundaryflow_project_ledger_v1_')===0||k.indexOf('boundaryflow_project_ledger_v2_')===0||k.indexOf('boundaryflow_project_ledger_identity_v1__')===0||k.indexOf('boundaryflow_project_ledger_alias_v1__')===0||k.indexOf('boundaryflow_last_ledger_project_v1__')===0)return bfOriginalRemoveItem.call(this,key);};
+      Storage.prototype.setItem=function(key,value){var k=String(key);if(k.indexOf('boundaryflow_project_ledger_v1_')===0||k.indexOf('boundaryflow_project_ledger_v2_')===0||k.indexOf('boundaryflow_project_ledger_identity_v1__')===0||k.indexOf('boundaryflow_project_ledger_alias_v1__')===0||k.indexOf('boundaryflow_last_ledger_project_v1__')===0||k.indexOf('boundaryflow_workspace_intro_v1__')===0)return bfOriginalSetItem.call(this,key,value);};
+      Storage.prototype.removeItem=function(key){var k=String(key);if(k.indexOf('boundaryflow_project_ledger_v1_')===0||k.indexOf('boundaryflow_project_ledger_v2_')===0||k.indexOf('boundaryflow_project_ledger_identity_v1__')===0||k.indexOf('boundaryflow_project_ledger_alias_v1__')===0||k.indexOf('boundaryflow_last_ledger_project_v1__')===0||k.indexOf('boundaryflow_workspace_intro_v1__')===0)return bfOriginalRemoveItem.call(this,key);};
       Storage.prototype.clear=function(){};
     }catch(e){}
   }
@@ -5052,6 +5052,51 @@ function deleteHistory(i){const h=bfNormalizeHistory(bfHistory());const item=h[i
 function loadHistory(i){const x=bfNormalizeHistory(bfHistory())[i];if(!x)return;document.getElementById('projectName').value=x.name||'';document.getElementById('a').value=x.scope||'';document.getElementById('r').value=x.request||'';const sel=document.getElementById('responseStyle');if(sel&&x.tone)sel.value=x.tone;const ts=document.getElementById('taskStatus');if(ts)ts.value=x.taskStatus||'in_progress';window.rows=Array.isArray(x.rows)?x.rows:[];closeHistory();document.getElementById('status').textContent='Saved analysis loaded. Press Analyze Request to view the full analysis.';showToast('✓ Analysis loaded — press Analyze Request to view results')}
 function restoreAutosave(){try{const x=JSON.parse(localStorage.getItem(bfScopedKey('boundaryflow_autosave_v1'))||'null');if(!x||!x.scope||!x.request)return;document.getElementById('projectName').value=x.name||'';document.getElementById('a').value=x.scope;document.getElementById('r').value=x.request;const sel=document.getElementById('responseStyle');if(sel&&x.tone)sel.value=x.tone;const ts=document.getElementById('taskStatus');if(ts)ts.value=x.taskStatus||'in_progress';window.rows=Array.isArray(x.rows)?x.rows:[];document.getElementById('status').textContent='✓ Auto-saved analysis restored from this device. Press Analyze Request to view the full analysis.'}catch(e){}}
 function saveDraftFields(){try{localStorage.setItem(bfScopedKey('boundaryflow_draft_v1'),JSON.stringify({scope:document.getElementById('a')?.value||'',request:document.getElementById('r')?.value||'',name:document.getElementById('projectName')?.value||'',tone:document.getElementById('responseStyle')?.value||'professional',taskStatus:document.getElementById('taskStatus')?.value||'in_progress'}))}catch(e){}}
+
+function bfCloseFirstVisitIntro(markSeen){
+  const panel=document.getElementById('bfFirstVisitIntro');
+  if(!panel)return;
+  if(markSeen&&window.__bfUserId){
+    try{localStorage.setItem(bfScopedKey('boundaryflow_workspace_intro_v1'),'seen')}catch(e){}
+  }
+  panel.classList.remove('open');
+  panel.setAttribute('aria-hidden','true');
+}
+function bfMaybeShowFirstVisitIntro(){
+  if(!window.__bfUserId||!document.body.classList.contains('bf-authenticated'))return false;
+  const panel=document.getElementById('bfFirstVisitIntro');
+  if(!panel)return false;
+  try{if(localStorage.getItem(bfScopedKey('boundaryflow_workspace_intro_v1'))==='seen')return false}catch(e){return false}
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden','false');
+  const button=document.getElementById('bfFirstVisitDismiss');
+  if(button)button.focus();
+  return true;
+}
+function bfWireFirstVisitIntro(){
+  const panel=document.getElementById('bfFirstVisitIntro');
+  const dismiss=document.getElementById('bfFirstVisitDismiss');
+  const guide=document.getElementById('bfFirstVisitGuide');
+  if(!panel||panel.__bfBound)return;
+  panel.__bfBound=true;
+  if(dismiss)dismiss.addEventListener('click',()=>bfCloseFirstVisitIntro(true));
+  if(guide)guide.addEventListener('click',()=>{
+    bfCloseFirstVisitIntro(true);
+    const full=document.getElementById('userGuide');
+    if(full){full.classList.add('open');full.setAttribute('aria-hidden','false')}
+  });
+  panel.addEventListener('click',event=>{if(event.target===panel)bfCloseFirstVisitIntro(true)});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&panel.classList.contains('open'))bfCloseFirstVisitIntro(true);
+  });
+}
+if(new URLSearchParams(location.search).get('bf_regression')==='1'){
+  window.__BF_FIRST_VISIT_TEST__={
+    wire:bfWireFirstVisitIntro,
+    show:bfMaybeShowFirstVisitIntro,
+    close:bfCloseFirstVisitIntro
+  };
+}
 </script>
 <script>
 (function(){
