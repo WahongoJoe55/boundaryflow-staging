@@ -31,6 +31,10 @@ assert.equal(await page.locator('#bfFirstVisitIntro').evaluate(el => el.classLis
 await page.locator('#bfFirstVisitDismiss').click();
 assert.equal(await page.locator('#bfFirstVisitIntro').evaluate(el => el.classList.contains('open')), false, 'dismiss closes the introduction');
 assert.equal(await page.evaluate(() => localStorage.getItem('boundaryflow_workspace_intro_v1__ledger-browser-test-user')), 'seen', 'dismissal is saved per account');
+assert.equal(await page.locator('#bfIllustratedGuideBtn').isVisible(), true, 'illustrated guide shortcut remains visible in authenticated workspace');
+await page.locator('#bfIllustratedGuideBtn').click();
+assert.equal(await page.locator('#bfFirstVisitIntro').evaluate(el => el.classList.contains('open')), true, 'returning user can replay the illustrated guide');
+await page.locator('#bfFirstVisitDismiss').click();
 await page.evaluate(() => { window.__bfUserId = 'second-ledger-browser-user'; window.__BF_FIRST_VISIT_TEST__.show(); });
 assert.equal(await page.locator('#bfFirstVisitIntro').evaluate(el => el.classList.contains('open')), true, 'a different account gets its own first-visit introduction');
 await page.evaluate(() => { window.__bfUserId = 'ledger-browser-test-user'; window.__BF_FIRST_VISIT_TEST__.close(false); });
