@@ -95,7 +95,7 @@ const complexDownloadPromise = page.waitForEvent('download');
 await page.locator('#bfLedgerExport').click();
 const complexDownload = await complexDownloadPromise;
 const complexJson = JSON.parse(await fs.readFile(await complexDownload.path(), 'utf8'));
-assert.equal(complexJson.records[0].detail, complex);
+assert.equal(complexJson.records.find(record => record.title === 'Complex text')?.detail, complex);
 
 // 8. Empty export is valid and does not crash.
 await project.fill('Empty Project');
