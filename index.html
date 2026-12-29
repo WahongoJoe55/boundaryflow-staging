@@ -2885,6 +2885,9 @@ function clarificationPlan(c,q){
     const agreementText=String(document.getElementById('a')?.value||'');
     if(/\brevision\b/i.test(String(q||''))){
       const revisionEvidence=bfR2Revision(agreementText,String(q||''));
+      const explicitConsolidatedRound=agreementText.match(/\\b(?:one|1|two|2|three|3|four|4|five|5)\\s+consolidated\\s+revision\\s+round\\b/i);
+      const consolidatedAllowance=explicitConsolidatedRound?bfR2Number(explicitConsolidatedRound[0]):null;
+      const effectiveAllowance=revisionEvidence.allowance!==null?revisionEvidence.allowance:consolidatedAllowance;
       if(revisionEvidence.allowanceConflict) return {
         title:'Confirm the applicable revision allowance',
         needed:'Which revision allowance governs this work, together with the dated revision history showing rounds already completed.',
@@ -2892,10 +2895,10 @@ function clarificationPlan(c,q){
         why:'The request concerns another revision round. The freelancer must first establish which allowance applies and whether it has already been used; asking the client to interpret the agreement would not establish either fact.',
         mode:'internal_check'
       };
-      if(revisionEvidence.allowance!==null) return {
+      if(effectiveAllowance!==null) return {
         title:'Check the revision history',
-        needed:'A dated project record showing whether the included '+revisionEvidence.allowance+' consolidated revision round'+(revisionEvidence.allowance===1?' has':'s have')+' already been used.',
-        question:'Check the project’s dated revision history and related client correspondence to confirm whether the included '+revisionEvidence.allowance+' consolidated revision round'+(revisionEvidence.allowance===1?' has':'s have')+' already been used. If it has, obtain separate written approval before starting another round. If it has not, confirm whether this request is the included round.',
+        needed:'A dated project record showing whether the included '+effectiveAllowance+' consolidated revision round'+(effectiveAllowance===1?' has':'s have')+' already been used.',
+        question:'Check the project’s dated revision history and related client correspondence to confirm whether the included '+effectiveAllowance+' consolidated revision round'+(effectiveAllowance===1?' has':'s have')+' already been used. If it has, obtain separate written approval before starting another round. If it has not, confirm whether this request is the included round.',
         why:'The agreement states a revision allowance, but the supplied evidence does not establish how many rounds have actually been completed. This is an internal evidence check, not a question for the client to interpret the contract.',
         outcomes:['If the included round has already been used, keep the additional round on hold until separate written approval is recorded.','If the included round has not been used, confirm whether this request is the included round and record the decision.','Do not count individual edits as separate revision rounds unless the agreement defines them that way.'],
         mode:'internal_check'
