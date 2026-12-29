@@ -303,23 +303,36 @@ body:not(.bf-authenticated).bf-show-auth .bf-auth-back{display:inline-flex}
 
 
 
-/* Progressive, account-scoped first-visit welcome. */
-.bf-first-visit{display:none;position:fixed;inset:0;z-index:10020;background:rgba(10,24,45,.66);padding:18px;overflow:auto;align-items:center;justify-content:center}
+/* Progressive first-visit walkthrough: illustrated scenes, distinct from the reference guide. */
+.bf-first-visit{display:none;position:fixed;inset:0;z-index:10020;background:rgba(10,24,45,.72);padding:18px;overflow:auto;align-items:center;justify-content:center}
 .bf-first-visit.open{display:flex}
-.bf-first-visit-card{width:min(620px,100%);background:var(--card,#fff);color:var(--text,#17243a);border:1px solid #dce5f0;border-radius:18px;padding:clamp(20px,4vw,30px);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.bf-first-visit-card{width:min(680px,100%);background:var(--card,#fff);color:var(--text,#17243a);border:1px solid #dce5f0;border-radius:20px;padding:clamp(19px,4vw,30px);box-shadow:0 24px 80px rgba(0,0,0,.3)}
 .bf-first-visit-kicker{font-size:11px;letter-spacing:.12em;font-weight:800;color:#3975bb}
-.bf-first-visit-card h2{font-size:clamp(23px,4vw,30px);line-height:1.15;margin:9px 0}
-.bf-first-visit-card>p{font-size:14px;line-height:1.65;color:var(--muted,#64758d);margin:0}
-.bf-first-visit-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
-.bf-first-visit-step{border:1px solid var(--border,#dce3ed);background:var(--surface,#f7f9fc);border-radius:12px;padding:13px}
-.bf-first-visit-step b{display:block;font-size:13px;margin-bottom:4px}
-.bf-first-visit-step span{display:block;font-size:12px;line-height:1.5;color:var(--muted,#64758d)}
+.bf-first-visit-card h2{font-size:clamp(23px,4vw,30px);line-height:1.15;margin:8px 0}
+.bf-first-visit-card>p{font-size:14px;line-height:1.6;color:var(--muted,#64758d);margin:0}
+.bf-intro-stage{position:relative;min-height:220px;margin:18px 0 13px;border:1px solid #dce7f4;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#f2f7ff,#eaf4ff 55%,#f8fbff);display:grid;place-items:center}
+.bf-intro-scene{display:none;width:100%;padding:15px 20px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:14px;animation:bfIntroEnter .45s ease both}
+.bf-intro-scene.active{display:grid}
+.bf-intro-art{width:100%;max-height:185px}
+.bf-intro-copy strong{display:block;font-size:16px;color:#18365e;margin-bottom:7px}
+.bf-intro-copy span{display:block;font-size:13px;line-height:1.55;color:#536982}
+.bf-intro-tag{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:99px;background:#dcecff;color:#245b9b;font-size:10px;font-weight:800;letter-spacing:.04em}
+.bf-intro-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}
+.bf-intro-dots{display:flex;align-items:center;gap:7px}
+.bf-intro-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#c5d2e2;cursor:pointer}
+.bf-intro-dot[aria-current=true]{width:24px;background:#3479c8}
+.bf-intro-nav{display:flex;align-items:center;gap:7px}
+.bf-intro-nav button{min-height:34px;padding:6px 11px}
 .bf-first-visit-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
 .bf-first-visit-actions button{min-height:40px}
 body.dark .bf-first-visit-card{background:#1b2433;color:#e7edf7;border-color:#3a475b}
-body.dark .bf-first-visit-card>p,body.dark .bf-first-visit-step span{color:#b8c4d6}
-body.dark .bf-first-visit-step{background:#202b3c;border-color:#3a475b}
-@media(max-width:520px){.bf-first-visit-steps{grid-template-columns:1fr}.bf-first-visit-actions{display:grid;grid-template-columns:1fr}.bf-first-visit-actions button{width:100%}}
+body.dark .bf-first-visit-card>p{color:#b8c4d6}
+body.dark .bf-intro-stage{background:linear-gradient(135deg,#202d40,#263b54);border-color:#3a506c}
+body.dark .bf-intro-copy strong{color:#e7f0ff}
+body.dark .bf-intro-copy span{color:#c1cddd}
+@keyframes bfIntroEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.bf-intro-scene{animation:none}}
+@media(max-width:520px){.bf-intro-stage{min-height:300px}.bf-intro-scene{grid-template-columns:1fr;gap:4px;text-align:center;padding:12px}.bf-intro-art{max-height:155px}.bf-intro-copy strong{font-size:15px}.bf-intro-controls{margin-bottom:14px}.bf-first-visit-actions{display:grid;grid-template-columns:1fr}.bf-first-visit-actions button{width:100%}}
 </style><!-- BoundaryFlow candidate: internal request-language diagnostics are not rendered in client-facing results. Previous build lineage: v87 production candidate;  v86 security hardening plus 25/30-minute idle sign-out and clarified local workspace controls. -->
 </head><body class="bf-auth-checking"><div class="wrap">
 <div class="topbar"><div class="brand bf-app-brand"><svg class="bf-app-mark" viewBox="0 0 64 64" role="img" aria-label="BoundaryFlow AI logo"><defs><linearGradient id="bfAppLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be9ff"/><stop offset="1" stop-color="#4389ff"/></linearGradient></defs><path d="M32 3 56 12v17c0 15.5-9.5 25.7-24 32C17.5 54.7 8 44.5 8 29V12Z" fill="url(#bfAppLogoGrad)"/><path d="M17 25c7-8 13-8 20-2s10 5 14 1M15 35c8-8 14-8 21-2s10 5 14 1M18 44c7-6 12-6 18-1" fill="none" stroke="#123b77" stroke-width="3.5" stroke-linecap="round"/><circle cx="47" cy="17" r="4" fill="#fff"/></svg><span class="bf-app-wordmark">Boundary<span>Flow</span> AI</span> </div><button class="btn secondary theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode">☾ Dark mode</button></div>
@@ -483,7 +496,15 @@ body.dark .bf-first-visit-step{background:#202b3c;border-color:#3a475b}
 <section class="guide-step"><h3>12 · Use History, sync and task status</h3><p><b>History</b> lets you reopen saved analyses. <b>Sync now</b> attempts to synchronise eligible project, agreement and analysis data with your private cloud workspace; it does not sync the local ledger. <b>Task status</b> (Pending, In Progress, Completed / Closed) tracks your workflow only and does not change scope classifications.</p><div class="guide-mock"><div class="mock-title">Workspace controls</div><span class="mock-pill mock-blue">History</span><span class="mock-pill mock-blue">Sync now</span><div class="mock-field">Pending · In Progress · Completed / Closed</div><div class="mock-field">Saved analysis · Open analysis</div></div><p>Signing out does not automatically erase browser-local copies. Use a trusted, access-controlled device and export important ledger records separately.</p></section>
 </div></div><div class="guide-note"><b>Important:</b> BoundaryFlow is a decision-support tool, not a contract-authentication service or legal adviser. It should show what the supplied evidence supports, identify gaps and preserve uncertainty where evidence is incomplete or contradictory. The freelancer makes the final decision.</div></div></div>
 
-<div id="bfFirstVisitIntro" class="bf-first-visit" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bfFirstVisitTitle"><section class="bf-first-visit-card"><div class="bf-first-visit-kicker">WELCOME TO BOUNDARYFLOW</div><h2 id="bfFirstVisitTitle">A clearer way to handle the next client request.</h2><p>Bring the agreement and the client's message. BoundaryFlow helps you understand the boundary and prepare a professional response — while you stay in control.</p><div class="bf-first-visit-steps"><div class="bf-first-visit-step"><b>1 · Analyse</b><span>Compare the new request with the agreed scope.</span></div><div class="bf-first-visit-step"><b>2 · Explain</b><span>Review the evidence, confidence and risk.</span></div><div class="bf-first-visit-step"><b>3 · Respond</b><span>Review and edit a suggested professional reply.</span></div><div class="bf-first-visit-step"><b>4 · Save</b><span>Keep useful work in your private workspace.</span></div></div><div class="bf-first-visit-actions"><button type="button" class="btn secondary" id="bfFirstVisitGuide">Show me the full guide</button><button type="button" class="btn" id="bfFirstVisitDismiss">Got it — let's start</button></div></section></div>
+<div id="bfFirstVisitIntro" class="bf-first-visit" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bfFirstVisitTitle"><section class="bf-first-visit-card"><div class="bf-first-visit-kicker">YOUR 30-SECOND BOUNDARYFLOW TOUR</div><h2 id="bfFirstVisitTitle">See how a client request becomes a clear next step.</h2><p>A quick visual story using a fictional project. The illustrations explain the workflow; your actual analysis always uses the evidence you provide.</p>
+<div class="bf-intro-stage" id="bfIntroStage" aria-live="polite">
+<div class="bf-intro-scene active" data-intro-step="0"><svg class="bf-intro-art" viewBox="0 0 260 180" role="img" aria-label="Client message arriving"><rect x="34" y="22" width="190" height="132" rx="15" fill="#fff" stroke="#b8cce4" stroke-width="2"/><rect x="51" y="40" width="52" height="8" rx="4" fill="#d9e6f5"/><rect x="51" y="61" width="145" height="35" rx="9" fill="#e8f2ff"/><path d="M66 74h100M66 84h78" stroke="#5486bd" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="119" r="17" fill="#3479c8"/><path d="m182 119 6 6 11-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 48h10M23 43v10M229 70h12M235 64v12" stroke="#70a6df" stroke-width="3" stroke-linecap="round"/></svg><div class="bf-intro-copy"><strong>1. A new client request arrives</strong><span>A client asks for an extra booking feature. Before replying, you want to check what was actually agreed.</span><i class="bf-intro-tag">START WITH THE REAL REQUEST</i></div></div>
+<div class="bf-intro-scene" data-intro-step="1"><svg class="bf-intro-art" viewBox="0 0 260 180" role="img" aria-label="Agreement and request compared"><rect x="20" y="29" width="92" height="118" rx="10" fill="#fff" stroke="#9db9d9" stroke-width="2"/><rect x="148" y="29" width="92" height="118" rx="10" fill="#fff" stroke="#9db9d9" stroke-width="2"/><path d="M37 53h57M37 67h44M37 81h53M165 53h57M165 67h44M165 81h53" stroke="#8ca9c9" stroke-width="5" stroke-linecap="round"/><path d="M113 89h32m-9-9 9 9-9 9" fill="none" stroke="#3479c8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="125" font-size="10" fill="#315b88" text-anchor="middle">AGREEMENT</text><text x="194" y="125" font-size="10" fill="#315b88" text-anchor="middle">MESSAGE</text></svg><div class="bf-intro-copy"><strong>2. Compare both sides</strong><span>Paste the agreed scope and the client's exact message. BoundaryFlow checks the request against the supplied evidence.</span><i class="bf-intro-tag">AGREEMENT + CLIENT MESSAGE</i></div></div>
+<div class="bf-intro-scene" data-intro-step="2"><svg class="bf-intro-art" viewBox="0 0 260 180" role="img" aria-label="Evidence-backed decision with confidence and risk"><rect x="25" y="20" width="210" height="140" rx="13" fill="#fff" stroke="#b8cce4" stroke-width="2"/><rect x="43" y="39" width="122" height="13" rx="6" fill="#dce9f8"/><rect x="43" y="66" width="168" height="30" rx="8" fill="#fff2dc" stroke="#e8c98e"/><circle cx="59" cy="81" r="6" fill="#d99b35"/><path d="M75 81h117" stroke="#bd9147" stroke-width="5" stroke-linecap="round"/><rect x="43" y="109" width="75" height="9" rx="4" fill="#dce9f8"/><rect x="43" y="126" width="112" height="9" rx="4" fill="#dce9f8"/><rect x="174" y="109" width="37" height="26" rx="6" fill="#e2f4ea"/><path d="M183 122h18" stroke="#34865b" stroke-width="4" stroke-linecap="round"/></svg><div class="bf-intro-copy"><strong>3. Understand the boundary</strong><span>Review the classification, quoted evidence, confidence and risk. A client claim is not treated as proof, and uncertainty stays visible.</span><i class="bf-intro-tag">EVIDENCE · CONFIDENCE · RISK</i></div></div>
+<div class="bf-intro-scene" data-intro-step="3"><svg class="bf-intro-art" viewBox="0 0 260 180" role="img" aria-label="Professional response reviewed and saved"><rect x="34" y="19" width="192" height="142" rx="13" fill="#fff" stroke="#b8cce4" stroke-width="2"/><path d="M54 46h140M54 62h119M54 78h130" stroke="#a6bad2" stroke-width="6" stroke-linecap="round"/><rect x="54" y="96" width="152" height="39" rx="8" fill="#e8f5ee"/><path d="m68 114 8 8 15-17" fill="none" stroke="#34865b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M177 147h36" stroke="#3479c8" stroke-width="5" stroke-linecap="round"/></svg><div class="bf-intro-copy"><strong>4. Decide, respond and save</strong><span>Edit the suggested reply in your own voice, make the final decision, then save useful analysis and preserve project evidence in your workspace.</span><i class="bf-intro-tag">YOU STAY IN CONTROL</i></div></div>
+</div>
+<div class="bf-intro-controls"><div class="bf-intro-dots" role="group" aria-label="Walkthrough scenes"><button class="bf-intro-dot" type="button" data-intro-go="0" aria-label="Scene 1" aria-current="true"></button><button class="bf-intro-dot" type="button" data-intro-go="1" aria-label="Scene 2" aria-current="false"></button><button class="bf-intro-dot" type="button" data-intro-go="2" aria-label="Scene 3" aria-current="false"></button><button class="bf-intro-dot" type="button" data-intro-go="3" aria-label="Scene 4" aria-current="false"></button></div><div class="bf-intro-nav"><button type="button" class="btn secondary" id="bfIntroPause" aria-pressed="false">Pause</button><button type="button" class="btn secondary" id="bfIntroPrev">Back</button><button type="button" class="btn" id="bfIntroNext">Next</button></div></div>
+<div class="bf-first-visit-actions"><button type="button" class="btn secondary" id="bfFirstVisitGuide">Open the full user guide</button><button type="button" class="btn" id="bfFirstVisitDismiss">Got it — let's start</button></div></section></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div><div id="historyDrawer" class="history-drawer" aria-hidden="true"><div class="history-panel"><div class="history-head"><div><b>Saved analyses</b><div class="note">Only this account’s saved analyses appear here. Cloud history is protected by your account.</div><div class="note" style="margin-top:6px;color:#8a5a16">Privacy on this device: local history and autosaves are stored in this browser and are not encrypted by BoundaryFlow. Use a trusted, access-controlled device. Signing out does not erase local copies.</div></div><button class="btn secondary" id="closeHistory" type="button">Close</button></div><div id="historyList"></div></div></div>
 
 <script>
@@ -5053,9 +5074,27 @@ function loadHistory(i){const x=bfNormalizeHistory(bfHistory())[i];if(!x)return;
 function restoreAutosave(){try{const x=JSON.parse(localStorage.getItem(bfScopedKey('boundaryflow_autosave_v1'))||'null');if(!x||!x.scope||!x.request)return;document.getElementById('projectName').value=x.name||'';document.getElementById('a').value=x.scope;document.getElementById('r').value=x.request;const sel=document.getElementById('responseStyle');if(sel&&x.tone)sel.value=x.tone;const ts=document.getElementById('taskStatus');if(ts)ts.value=x.taskStatus||'in_progress';window.rows=Array.isArray(x.rows)?x.rows:[];document.getElementById('status').textContent='✓ Auto-saved analysis restored from this device. Press Analyze Request to view the full analysis.'}catch(e){}}
 function saveDraftFields(){try{localStorage.setItem(bfScopedKey('boundaryflow_draft_v1'),JSON.stringify({scope:document.getElementById('a')?.value||'',request:document.getElementById('r')?.value||'',name:document.getElementById('projectName')?.value||'',tone:document.getElementById('responseStyle')?.value||'professional',taskStatus:document.getElementById('taskStatus')?.value||'in_progress'}))}catch(e){}}
 
+let bfIntroStep=0,bfIntroTimer=null,bfIntroPaused=false;
+function bfIntroRenderStep(step){
+  const scenes=[...document.querySelectorAll('.bf-intro-scene')],dots=[...document.querySelectorAll('[data-intro-go]')];
+  if(!scenes.length)return;
+  bfIntroStep=(step+scenes.length)%scenes.length;
+  scenes.forEach((scene,index)=>scene.classList.toggle('active',index===bfIntroStep));
+  dots.forEach((dot,index)=>dot.setAttribute('aria-current',index===bfIntroStep?'true':'false'));
+  const prev=document.getElementById('bfIntroPrev'),next=document.getElementById('bfIntroNext');
+  if(prev)prev.disabled=bfIntroStep===0;
+  if(next)next.textContent=bfIntroStep===scenes.length-1?'Replay':'Next';
+}
+function bfIntroStop(){if(bfIntroTimer){clearInterval(bfIntroTimer);bfIntroTimer=null}}
+function bfIntroStart(){
+  bfIntroStop();
+  if(bfIntroPaused||!document.getElementById('bfFirstVisitIntro')?.classList.contains('open')||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  bfIntroTimer=setInterval(()=>bfIntroRenderStep(bfIntroStep+1),5200);
+}
 function bfCloseFirstVisitIntro(markSeen){
   const panel=document.getElementById('bfFirstVisitIntro');
   if(!panel)return;
+  bfIntroStop();
   if(markSeen&&window.__bfUserId){
     try{localStorage.setItem(bfScopedKey('boundaryflow_workspace_intro_v1'),'seen')}catch(e){}
   }
@@ -5067,8 +5106,7 @@ function bfMaybeShowFirstVisitIntro(){
   const panel=document.getElementById('bfFirstVisitIntro');
   if(!panel)return false;
   try{if(localStorage.getItem(bfScopedKey('boundaryflow_workspace_intro_v1'))==='seen')return false}catch(e){return false}
-  panel.classList.add('open');
-  panel.setAttribute('aria-hidden','false');
+  bfIntroPaused=false;bfIntroRenderStep(0);panel.classList.add('open');panel.setAttribute('aria-hidden','false');bfIntroStart();
   const button=document.getElementById('bfFirstVisitDismiss');
   if(button)button.focus();
   return true;
@@ -5085,10 +5123,14 @@ function bfWireFirstVisitIntro(){
     const full=document.getElementById('userGuide');
     if(full){full.classList.add('open');full.setAttribute('aria-hidden','false')}
   });
+  document.querySelectorAll('[data-intro-go]').forEach(dot=>dot.addEventListener('click',()=>{bfIntroRenderStep(Number(dot.dataset.introGo));bfIntroStart()}));
+  const prev=document.getElementById('bfIntroPrev'),next=document.getElementById('bfIntroNext'),pause=document.getElementById('bfIntroPause');
+  if(prev)prev.addEventListener('click',()=>{bfIntroRenderStep(bfIntroStep-1);bfIntroStart()});
+  if(next)next.addEventListener('click',()=>{bfIntroRenderStep(bfIntroStep===3?0:bfIntroStep+1);bfIntroStart()});
+  if(pause)pause.addEventListener('click',()=>{bfIntroPaused=!bfIntroPaused;pause.textContent=bfIntroPaused?'Play':'Pause';pause.setAttribute('aria-pressed',String(bfIntroPaused));bfIntroStart()});
   panel.addEventListener('click',event=>{if(event.target===panel)bfCloseFirstVisitIntro(true)});
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&panel.classList.contains('open'))bfCloseFirstVisitIntro(true);
-  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel.classList.contains('open'))bfCloseFirstVisitIntro(true)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)bfIntroStop();else bfIntroStart()});
 }
 if(new URLSearchParams(location.search).get('bf_regression')==='1'){
   window.__BF_FIRST_VISIT_TEST__={
