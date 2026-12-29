@@ -25,6 +25,11 @@ await page.waitForTimeout(700);
 await page.evaluate(() => { document.body.classList.remove('bf-auth-checking'); document.body.classList.add('bf-authenticated'); window.__bfUserId = 'ledger-browser-test-user'; });
 await page.evaluate(() => window.__BF_FIRST_VISIT_TEST__.wire());
 assert.equal(await page.locator('#bfFirstVisitIntro').count(), 1, 'first-visit introduction is present');
+assert.equal(await page.locator('.bf-product-mock').count(), 4, 'tour uses four interface-style BoundaryFlow mockups');
+assert.match(await page.locator('.bf-product-mock').nth(0).getAttribute('aria-label'), /project name.*agreed scope.*client message/i, 'first scene mockup is labelled accessibly');
+assert.match(await page.locator('.bf-product-mock').nth(2).innerText(), /Likely additional|CONFIDENCE|RISK/, 'analysis mockup labels the decision, confidence and risk');
+assert.match(await page.locator('.bf-product-mock').nth(3).innerText(), /SUGGESTED RESPONSE|Save analysis/, 'final mockup labels the response and save action');
+
 assert.equal(await page.locator('#bfFirstVisitIntro').evaluate(el => el.classList.contains('open')), false, 'intro is not shown before auth state transition');
 await page.evaluate(() => window.__BF_FIRST_VISIT_TEST__.show());
 assert.equal(await page.locator('#bfFirstVisitIntro').evaluate(el => el.classList.contains('open')), true, 'new account sees first-visit introduction');
